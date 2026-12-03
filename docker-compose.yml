@@ -1,0 +1,20 @@
+services:
+  velek:
+    image: postgres:16
+    container_name: VeLeK
+    environment:
+      POSTGRES_DB: VeLeK
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - velek_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d VeLeK"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  velek_data:
